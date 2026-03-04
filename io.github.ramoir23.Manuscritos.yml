@@ -1,0 +1,41 @@
+app-id: io.github.ramoir23.Manuscritos
+runtime: org.gnome.Platform
+runtime-version: '46'
+sdk: org.gnome.Sdk
+command: manuscritos
+
+finish-args:
+  # Acesso à tela (Wayland + X11 fallback)
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  # Acesso aos arquivos do usuário (para abrir PDFs)
+  - --filesystem=home
+  # Tema GTK
+  - --env=GTK_THEME=Adwaita:dark
+
+modules:
+  # PyMuPDF (fitz) — leitor de PDF
+  - name: python3-pymupdf
+    buildsystem: simple
+    build-commands:
+      - pip3 install --no-index --find-links="file://${PWD}" --prefix=${FLATPAK_DEST} PyMuPDF
+    sources:
+      - type: file
+        url: https://files.pythonhosted.org/packages/py3/P/PyMuPDF/PyMuPDF-1.24.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+        sha256: placeholder-update-with-real-sha256
+
+  # Manuscritos
+  - name: manuscritos
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 src/main.py ${FLATPAK_DEST}/bin/manuscritos
+      - install -Dm644 data/io.github.ramoir23.Manuscritos.desktop
+          ${FLATPAK_DEST}/share/applications/io.github.ramoir23.Manuscritos.desktop
+      - install -Dm644 data/io.github.ramoir23.Manuscritos.metainfo.xml
+          ${FLATPAK_DEST}/share/metainfo/io.github.ramoir23.Manuscritos.metainfo.xml
+      - install -Dm644 data/icons/hicolor/scalable/apps/io.github.ramoir23.Manuscritos.svg
+          ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/io.github.ramoir23.Manuscritos.svg
+    sources:
+      - type: dir
+        path: .

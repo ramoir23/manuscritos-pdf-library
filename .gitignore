@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+
+# Dados locais do app (não versionar)
+~/.local/share/manuscritos/
+
+# Build Flatpak
+.flatpak-builder/
+repo/
+*.flatpak
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db

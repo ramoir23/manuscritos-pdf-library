@@ -1,0 +1,15 @@
+[Desktop Entry]
+Name=Manuscritos
+Name[pt_BR]=Manuscritos
+GenericName=PDF Library
+GenericName[pt_BR]=Biblioteca de PDFs
+Comment=Read and organize your PDF library
+Comment[pt_BR]=Leia e organize sua biblioteca de PDFs
+Exec=manuscritos
+Icon=io.github.ramoir23.Manuscritos
+Terminal=false
+Type=Application
+Categories=Office;Viewer;Education;
+Keywords=pdf;reader;library;books;ebook;
+StartupNotify=true
+StartupWMClass=manuscritos

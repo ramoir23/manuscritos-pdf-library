@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.ramoir23.Manuscritos</id>
+
+  <name>Manuscritos</name>
+  <summary>Read and organize your PDF library</summary>
+  <summary xml:lang="pt_BR">Leia e organize sua biblioteca de PDFs</summary>
+
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <description>
+    <p>
+      Manuscritos is a PDF library reader for Linux with a focus on organization
+      and reading comfort. Manage your books in groups, highlight passages in
+      multiple colors, take per-page notes, and track your reading progress.
+    </p>
+    <p xml:lang="pt_BR">
+      Manuscritos é um leitor de biblioteca PDF para Linux com foco em organização
+      e conforto de leitura. Organize seus livros em grupos, marque passagens em
+      múltiplas cores, faça anotações por página e acompanhe seu progresso de leitura.
+    </p>
+    <ul>
+      <li>Organize PDFs into custom color-coded groups</li>
+      <li>Highlight text in 6 colors with drag-to-mark</li>
+      <li>Per-page notes panel</li>
+      <li>Infinite scroll and single-page reading modes</li>
+      <li>Reading progress tracking</li>
+      <li>Favorites system</li>
+      <li>Keyboard navigation (arrow keys, Page Up/Down)</li>
+      <li>Ctrl+Scroll zoom</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">io.github.ramoir23.Manuscritos.desktop</launchable>
+
+  <url type="homepage">https://github.com/ramoir23/manuscritos-pdf-library</url>
+  <url type="bugtracker">https://github.com/ramoir23/manuscritos-pdf-library/issues</url>
+  <url type="vcs-browser">https://github.com/ramoir23/manuscritos-pdf-library</url>
+
+  <developer id="io.github.ramoir23">
+    <name>ramoir23</name>
+  </developer>
+
+  <branding>
+    <color type="primary" scheme_preference="dark">#12101a</color>
+    <color type="primary" scheme_preference="light">#f5e8c8</color>
+  </branding>
+
+  <content_rating type="oars-1.1" />
+
+  <releases>
+    <release version="1.0.0" date="2025-03-04">
+      <description>
+        <p>Initial release.</p>
+        <p xml:lang="pt_BR">Lançamento inicial.</p>
+      </description>
+    </release>
+  </releases>
+
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+</component>

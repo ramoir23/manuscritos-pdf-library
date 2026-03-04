@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="52%">
+      <stop offset="0%" stop-color="#2a2040"/>
+      <stop offset="100%" stop-color="#12101a"/>
+    </radialGradient>
+    <linearGradient id="scroll_grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5e8c8"/>
+      <stop offset="100%" stop-color="#ddc99a"/>
+    </linearGradient>
+    <linearGradient id="scroll_shadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c9a87c" stop-opacity="0.0"/>
+      <stop offset="100%" stop-color="#7a5c2e" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="quill_grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8f4ec"/>
+      <stop offset="40%" stop-color="#d4c090"/>
+      <stop offset="100%" stop-color="#8a6a30"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="64" cy="64" r="60" fill="url(#bg)"/>
+  <circle cx="64" cy="64" r="60" fill="none" stroke="#c9a87c" stroke-width="1.5" stroke-opacity="0.3"/>
+
+  <!-- Scroll body -->
+  <g filter="url(#shadow)">
+    <!-- Main scroll rectangle -->
+    <rect x="28" y="34" width="62" height="62" rx="4" ry="4" fill="url(#scroll_grad)"/>
+    <rect x="28" y="34" width="62" height="62" rx="4" ry="4" fill="url(#scroll_shadow)"/>
+
+    <!-- Top curl -->
+    <ellipse cx="59" cy="34" rx="31" ry="7" fill="#e8d4a8"/>
+    <ellipse cx="59" cy="34" rx="31" ry="7" fill="none" stroke="#c9a87c" stroke-width="1"/>
+    <!-- Top curl inner shadow -->
+    <ellipse cx="59" cy="35.5" rx="24" ry="4" fill="#ddc99a" fill-opacity="0.6"/>
+
+    <!-- Bottom curl -->
+    <ellipse cx="59" cy="96" rx="31" ry="7" fill="#e8d4a8"/>
+    <ellipse cx="59" cy="96" rx="31" ry="7" fill="none" stroke="#c9a87c" stroke-width="1"/>
+    <ellipse cx="59" cy="94.5" rx="24" ry="4" fill="#ddc99a" fill-opacity="0.6"/>
+
+    <!-- Text lines on scroll -->
+    <line x1="38" y1="48" x2="80" y2="48" stroke="#b8935a" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.6"/>
+    <line x1="38" y1="56" x2="78" y2="56" stroke="#b8935a" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.6"/>
+    <line x1="38" y1="64" x2="76" y2="64" stroke="#b8935a" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.6"/>
+    <line x1="38" y1="72" x2="72" y2="72" stroke="#b8935a" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.4"/>
+    <line x1="38" y1="80" x2="68" y2="80" stroke="#b8935a" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.4"/>
+  </g>
+
+  <!-- Quill pen — overlapping bottom-right of scroll -->
+  <g filter="url(#shadow)" transform="translate(58, 44) rotate(-38)">
+    <!-- Feather vane left -->
+    <path d="M0,0 C-14,-8 -22,-22 -18,-42 C-10,-30 -6,-18 0,0Z"
+          fill="#e8e0c8" fill-opacity="0.9"/>
+    <!-- Feather vane right -->
+    <path d="M0,0 C14,-6 20,-20 16,-42 C8,-28 4,-16 0,0Z"
+          fill="url(#quill_grad)" fill-opacity="0.95"/>
+    <!-- Central spine -->
+    <line x1="0" y1="0" x2="-1" y2="-42" stroke="#8a6a30" stroke-width="1.2" stroke-linecap="round"/>
+    <!-- Quill nib -->
+    <path d="M-1,0 L-4,10 L0,8 L4,10 L1,0 Z" fill="#2a1a08"/>
+    <!-- Ink drop -->
+    <ellipse cx="0" cy="11" rx="2" ry="2.5" fill="#1a0f04" fill-opacity="0.7"/>
+  </g>
+
+  <!-- Golden accent dot bottom right -->
+  <circle cx="93" cy="93" r="10" fill="#1a1428" stroke="#c9a87c" stroke-width="1.5"/>
+  <text x="93" y="97" text-anchor="middle" font-size="11" fill="#ffd864" font-family="serif" font-style="italic">m</text>
+</svg>
